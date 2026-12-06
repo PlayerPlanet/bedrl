@@ -54,7 +54,7 @@ Changelog = "https://github.com/PlayerPlanet/bedrl/blob/main/CHANGELOG.md"
 path = "src/bedrl/__init__.py"
 
 [tool.hatch.build.targets.sdist]
-exclude = ["_origin", ".github", "benchmarks/out"]
+exclude = ["_origin", ".github", "benchmarks/out", "benchmarks/results", "paper", "launch", "CLAUDE.md", "uv.lock"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/bedrl"]
