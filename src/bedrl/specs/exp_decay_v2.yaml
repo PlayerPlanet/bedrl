@@ -1,0 +1,26 @@
+# Version 2 variant of exp_decay, tuned for design headroom: exp_decay (budget 10) fails the
+# headroom gate because random sampling times already pin down two parameters. Here the
+# half-life spans three decades and there are five measurements, so the time of each one matters.
+bedspec: 2
+name: exp_decay_v2
+params:
+  amount:    {prior: normal, mean: 10.0, sd: 2.0, min: 2.0}
+  half_life: {prior: loguniform, low: 0.2, high: 200}
+design:
+  t: {low: 0.01, high: 2000, scale: log}
+observation:
+  family: gaussian
+  mean: "amount * exp(-log(2) * t / half_life)"
+  sd: 0.5
+protocol: {budget: 5}
+target: {kind: predict, n_eval: 30}
+text:
+  story: >-
+    A substance is injected and its concentration then falls exponentially. Each experiment
+    prepares a fresh sample and measures the concentration at a chosen time {t} (in hours)
+    after injection. The initial concentration {amount} and the {half_life} (in hours) are
+    unknown.
+  outcome: "The outcome is the measured concentration, with additive measurement noise."
+randomize:
+  priors:
+    amount.mean: [6.0, 14.0]

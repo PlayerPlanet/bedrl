@@ -1,0 +1,25 @@
+# Version 2 variant of michaelis_menten, tuned for design headroom (five measurements, km over
+# five decades): only substrate levels near km inform it.
+bedspec: 2
+name: michaelis_menten_v2
+params:
+  vmax: {prior: uniform, low: 2.0, high: 20.0}
+  km:   {prior: loguniform, low: 0.01, high: 1000}
+design:
+  s: {low: 0.001, high: 10000, scale: log}
+observation:
+  family: gaussian
+  mean: "vmax * s / (km + s)"
+  sd: 0.4
+protocol: {budget: 5}
+target: {kind: predict, n_eval: 30}
+text:
+  story: >-
+    An enzyme converts a substrate at a rate that grows with the substrate concentration {s}
+    (in mM) and then saturates. Each experiment measures the initial reaction rate at a chosen
+    {s}. The saturation rate {vmax} and the concentration {km} (in mM) at which the rate is
+    half of {vmax} are unknown.
+  outcome: "The outcome is the measured reaction rate, with additive measurement noise."
+randomize:
+  priors:
+    vmax.high: [10, 30]
