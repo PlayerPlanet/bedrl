@@ -1,6 +1,7 @@
 # bedrl
 
 [![CI](https://github.com/PlayerPlanet/bedrl/actions/workflows/ci.yml/badge.svg)](https://github.com/PlayerPlanet/bedrl/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/bedrl.svg)](https://pypi.org/project/bedrl/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%E2%80%933.13-blue.svg)](pyproject.toml)
 
@@ -28,7 +29,7 @@ White paper: [`paper/`](paper/) · Architecture: [`docs/ARCHITECTURE.md`](docs/A
 ## Install
 
 ```bash
-pip install git+https://github.com/PlayerPlanet/bedrl.git      # PyPI release: pip install bedrl
+pip install bedrl
 ```
 
 Python 3.10+, NumPy, SciPy and PyYAML. Extras: `bedrl[gym]` (Gymnasium base class),
@@ -159,7 +160,7 @@ The benchmark script, the raw results and the summary are in [`benchmarks/`](ben
 
 ## Status
 
-Version 0.1, alpha. Built: predict and identify targets; Bernoulli, Gaussian, Poisson and binned
+Version 0.1.0 (alpha), [on PyPI](https://pypi.org/project/bedrl/). Built: predict and identify targets; Bernoulli, Gaussian, Poisson and binned
 submissions; hypotheses, derived expressions, the run index, noise expressions and prices;
 certified and estimated tiers; attribution and dense rewards; the gates; Gymnasium, text,
 MCP and training-row adapters. Not built yet: decide targets with a general utility,
