@@ -22,9 +22,10 @@ command that refuses specs whose reward or design headroom is broken.
 \paragraph{Contributions.}
 \begin{itemize}\setlength\itemsep{1pt}
 \item A reward for experimental-design tasks that is exact under the hidden truth, proper,
-  zero for the prior, and on a common scale across tasks (\cref{sec:reward}). We show that the
-  usual per-task normalisation by the value of knowing the realised truth breaks propriety and
-  replace it with a constant per task.
+  zero for the prior, and on a common scale across tasks (\cref{sec:reward}). Normalising each
+  task by the value of knowing its realised truth, as our hackathon environments did, is a
+  skill score and inherits the known impropriety of skill scores \citep{murphy1973,gneiting2007};
+  we use a constant per task instead and measure how much the choice moves rewards.
 \item A declarative spec with a whitelisted expression interpreter, randomised instances and
   two tiers: \emph{certified} specs with an exact posterior, where every attribution is exact,
   and \emph{estimated} ones (\cref{sec:specs}).

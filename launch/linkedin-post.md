@@ -48,7 +48,7 @@ RL post-training works best when answers can be checked. Choosing experiments ha
 
 bedrl knows the hidden truth and the model, so it computes the belief's expected log score under the true data distribution. Nothing is sampled: two agents that submit the same belief get the same reward.
 
-The subtle part is the normaliser. Dividing by the value of knowing the realised truth breaks propriety: an agent gains by shading its report toward truths whose information value is small. bedrl divides by one constant per task, so reporting the exact posterior maximises expected reward. On the estimated environments the two differ by a median of 0.27 on the same reference submissions.
+The subtle part is the normaliser. Dividing by the value of knowing the realised truth makes it a skill score, and those are improper (Murphy, 1973): an agent gains by shading its report toward truths whose information value is small. bedrl divides by one constant per task, so reporting the exact posterior maximises expected reward. On the same reference submissions the two differ by a median of 0.27.
 
 On 15 environments with 100 seeds each, doing nothing scored exactly 0 in all 1,500 of its episodes, and the reference beat random experiments on all 15. Per-experiment regret is reported but never trains: on sequential_probes, greedy design provably loses; over 100 seeds it scores 0.58 against 0.77 for a planner.
 
@@ -80,7 +80,7 @@ RL post-training works best when answers can be checked. Choosing experiments ha
 
 bedrl knows the hidden truth and the model, so it computes the belief's expected log score under the true data distribution. Nothing is sampled: two agents that submit the same belief get the same reward.
 
-The subtle part is the normaliser. Dividing by the value of knowing the realised truth breaks propriety: an agent gains by shading its report toward truths whose information value is small. bedrl divides by one constant per task, so reporting the exact posterior maximises expected reward. On the estimated environments the two differ by a median of 0.27 on the same reference submissions.
+The subtle part is the normaliser. Dividing by the value of knowing the realised truth makes it a skill score, and those are improper (Murphy, 1973): an agent gains by shading its report toward truths whose information value is small. bedrl divides by one constant per task, so reporting the exact posterior maximises expected reward. On the same reference submissions the two differ by a median of 0.27.
 
 On 15 environments with 100 seeds each, doing nothing scored exactly 0 in all 1,500 of its episodes, and the reference beat random experiments on all 15. Per-experiment regret is reported but never trains: on sequential_probes, greedy design provably loses; over 100 seeds it scores 0.58 against 0.77 for a planner.
 
@@ -149,12 +149,12 @@ the final newline is excluded). Teammate names counted as plain text.
 
 | Version | Characters | Limit |
 |---|---|---|
-| Main post, variant A | 1,878 | max 2,000 |
-| Variant B post | 1,975 | max 2,000 |
+| Main post, variant A | 1,893 | max 2,000 |
+| Variant B post | 1,990 | max 2,000 |
 | Variant B first comment | 460 | LinkedIn comment limit 1,250 |
 | Short reshare version | 577 | max 700 |
 
-Variant A has 122 characters of headroom and variant B 25; recount after any edit
+Variant A has 107 characters of headroom and variant B 10; recount after any edit
 (including LinkedIn mention text) before posting.
 
 The first line of both variants (82 characters) is what LinkedIn's preview shows before

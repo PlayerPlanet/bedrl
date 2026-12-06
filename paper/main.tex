@@ -14,6 +14,7 @@
 
 % Every benchmark number in the text comes from benchmarks/report.py.
 \input{generated/results}
+\input{generated/gates}
 
 \title{bedrl: Exact, Proper Rewards for\ Bayesian Experimental Design Environments}
 \author{Konsta Kiirikki, Nikolas Juhava, Qilun Li, Atte Laakso \\
@@ -42,9 +43,11 @@ written as a short declarative spec, into an environment whose reward is compute
 under the hidden truth. An agent runs experiments, then submits a distribution over future
 outcomes or over named hypotheses; the reward is its expected log score under the true data
 distribution, shifted so that the prior scores exactly zero and divided by one constant per
-task, the prior-expected value of knowing the truth. We show that this constant matters:
-dividing by the value of knowing the \emph{realised} truth, as is common, makes the reward
-improper, so that reporting the exact posterior is no longer optimal. Prices for experiments
+task, the prior-expected value of knowing the truth. The constant matters: as is known for
+skill scores, dividing instead by the value of knowing the \emph{realised} truth, which our
+own earlier environments did, makes the reward improper, so that reporting the exact posterior
+is no longer optimal; on our benchmark the two normalisations differ by a median of
+\MedianNormGap{} per episode. Prices for experiments
 are stated in the same information units, every grade splits the loss into what the
 experiments were worth and what the agent did with them, and on specs with finitely many
 hypotheses a potential-based dense reward is exact. Per-experiment regret against the best
@@ -59,6 +62,7 @@ confidence interval excluding zero on \NRefBeatsRandom{} of them, and the gates 
 reward design, expected information gain}
 
 \input{sections/introduction}
+\input{sections/related}
 \input{sections/reward}
 \input{sections/specs}
 \input{sections/attribution}

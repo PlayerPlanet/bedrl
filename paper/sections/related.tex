@@ -1,0 +1,43 @@
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Bayesian experimental design.} Choosing experiments by expected information gain
+goes back to \citet{lindley1956}; \citet{chaloner1995} and \citet{rainforth2024} review the
+field. Non-myopic design is studied by dynamic programming \citep{huan2016} and by amortised
+design policies trained with reinforcement learning \citep{foster2021,blau2022}.
+\citet{blau2022} show that per-step information rewards telescope to the multi-step objective,
+the same structure as our dense channel (\cref{sec:attribution}); we use it as potential-based
+shaping \citep{ng1999} on exact posteriors. \citet{cheng2025} show that threshold stopping rules
+are myopic and treat stopping as part of the design problem, which matches what we observe on
+our priced spec. TestBED \citep{kerrigan2026} provides modular BED tasks, estimators and
+policies for \emph{developing BED methods}; \textsf{bedrl} instead turns a BED problem into an
+\emph{environment for agents}, with the reward, gates and adapters that training needs.
+
+\paragraph{Agents that run experiments.} BoxingGym \citep{gandhi2025} evaluates language-model
+agents on ten generative models; it scores design by an EIG regret against the best of random
+candidates (a myopic regret, as ours) and prediction against one sampled outcome. Causal
+Discovery Bench \citep{liu2026} and Autonomous Science Bench \citep{wen2026} test budgeted
+experimentation with task-specific metrics, and BMD \citep{yuh2026} combines LLM-proposed model
+families with Bayesian design. None of these computes a proper reward exactly under the hidden
+truth, and none is built to emit training rewards for arbitrary user-written problems.
+
+\paragraph{Information gain and proper scores as training signals.} Several recent methods
+fine-tune language models with an expected-information-gain reward for asking questions
+\citep{choudhury2025,hartmann2026,kriz2026}; \citet{kriz2026} discuss discounted multi-step
+information rewards. Our argument in \cref{sec:attribution} is that a per-step information
+reward is safe only undiscounted and only from an exact posterior. Proper scoring rules have
+been used as RL rewards for calibrated confidence \citep{stangel2025,damani2026}; we use the
+log score for the agent's whole posterior over outcomes or hypotheses, and compute its
+expectation under the truth rather than scoring one realised outcome.
+
+\paragraph{Normalised scores.} Skill scores, which divide a score's improvement over a
+reference by that of an ideal forecast, are generally improper \citep{murphy1973,gneiting2007};
+with a reference fixed independently of the outcomes, propriety is kept \citep{jolliffe2008}.
+\Cref{prop:proper} is this known fact in the setting of RL environments: normalising each task
+by the value of knowing its own realised truth makes the reward improper, and one constant per
+task keeps it proper.
+
+\paragraph{Procedural RL environments.} Reasoning Gym \citep{stojanovski2025} generates
+unlimited verifiable tasks for RL with verifiable rewards \citep{lambert2024,deepseek2025}.
+\textsf{bedrl} brings the same idea to tasks without a checkable answer, where the verifier is
+the generative model itself.

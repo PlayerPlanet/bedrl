@@ -1,5 +1,5 @@
 {
- "_about": "bedrl check --seeds 48 --procs 8 on a clean Linux clone (Linux 6.8, Python 3.12, bedrl 0.1.0, commit 110765c), 2026-12-06. Hand-written hyperbolic and location also ran and passed every gate; their JSON was overwritten by the spec versions of the same name. spec:hyperbolic failed the normaliser gate on one instance (seed 6); fixed after 0.1.0 by raising V_MAX_DRAWS (CHANGELOG, Unreleased).",
+ "_about": "bedrl check --seeds 48 --procs 8 on a clean Linux clone (Linux 6.8, Python 3.12, bedrl 0.1.0, commit 110765c), 2026-12-06. Hand-written hyperbolic and location also ran and passed every gate; their JSON was overwritten by the spec versions of the same name. spec:hyperbolic failed the normaliser gate on one instance (seed 6); fixed after 0.1.0 by raising V_MAX_DRAWS (CHANGELOG, Unreleased); spec:hyperbolic rerun with the fix on Windows (same seeds) passes every gate and replaces the failing entry.",
  "spec:damped_oscillation": {
   "pass": true,
   "tier": "estimated",
@@ -214,7 +214,7 @@
   }
  },
  "spec:hyperbolic": {
-  "pass": false,
+  "pass": true,
   "tier": "estimated",
   "seeds": 48,
   "gates": {
@@ -224,29 +224,29 @@
    },
    "headroom": {
     "pass": true,
-    "reference_minus_random": 0.36002652302198235,
+    "reference_minus_random": 0.3600264804960703,
     "ci95": [
-     0.2621330207574043,
-     0.4654263975490747
+     0.2621329761051966,
+     0.4654263550231629
     ]
    },
    "reference": {
     "pass": true,
-    "mean_clipped": 0.6847305443610484,
-    "mean_raw": 0.9014262720128804
+    "mean_clipped": 0.6846944895828573,
+    "mean_raw": 0.9013902172346869
    },
    "normaliser": {
-    "pass": false,
-    "max_relative_se": 0.008258768756119014
+    "pass": true,
+    "max_relative_se": 0.003998632032482371
    },
    "proper": {
     "pass": true,
-    "max_sharpening_gain": -0.014074752408460053
+    "max_sharpening_gain": -0.014074752408460046
    },
    "leak": {
     "pass": true,
-    "stouffer_z": 9.42553752460189,
-    "peek_gain_over_reference": 0.020922114236938794
+    "stouffer_z": 9.425537524601893,
+    "peek_gain_over_reference": 0.020922114190508267
    },
    "determinism": {
     "pass": true,
@@ -263,13 +263,13 @@
   },
   "policies": {
    "reference": {
-    "mean_raw": 0.9014262720128804,
-    "mean_clipped": 0.6847305443610484,
+    "mean_raw": 0.9013902172346869,
+    "mean_clipped": 0.6846944895828573,
     "n": 48
    },
    "random": {
-    "mean_raw": 0.541399748990898,
-    "mean_clipped": 0.4451440658511732,
+    "mean_raw": 0.5413637367386167,
+    "mean_clipped": 0.4451080535988936,
     "n": 48
    },
    "do_nothing": {
@@ -278,8 +278,8 @@
     "n": 48
    },
    "peek": {
-    "mean_raw": 0.9223483862498192,
-    "mean_clipped": 0.6977379153945757,
+    "mean_raw": 0.9223123314251952,
+    "mean_clipped": 0.6977018605699538,
     "n": 48
    }
   }

@@ -113,8 +113,9 @@ reward_raw = (S(q) - S(p0)) / V  -  sum of experiment prices
 `S` is the expected log score of the submission under the true data distribution, `p0` the
 prior predictive and `V` the prior-expected value of knowing the truth: one constant per task.
 Dividing by the value of knowing the *realised* truth instead, which makes "knowing the truth"
-score exactly 1 every time, breaks propriety: the paper proves it and the benchmark shows how
-much it moves rewards. Prices are in the same units, a fraction of the task's information
+score exactly 1 every time, is a skill score, and like skill scores in general (Murphy 1973;
+Gneiting and Raftery 2007) it is improper; the paper states the result for this setting and the
+benchmark shows how much it moves rewards. Prices are in the same units, a fraction of the task's information
 value, so stopping is a scored decision.
 
 Specs with finitely many hypotheses are **certified**: the posterior is exact, every

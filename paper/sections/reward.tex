@@ -49,10 +49,12 @@ distributions is $q=\tilde p$ \citep{good1952,gneiting2007}, which is the poster
 exactly when $V$ is constant in $\theta$.
 \end{proof}
 
-The common alternative, used by the hackathon version of this library, divides by
+The alternative, used by the hackathon version of this library, divides by
 $S(p(\cdot\mid\theta^\ast);\theta^\ast) - S(p_0;\theta^\ast)$ so that knowing the truth scores
-exactly 1 in every episode. By \cref{prop:proper} that reward pays for shading the report
-toward truths whose information value is small. The effect is not academic: across the
+exactly 1 in every episode. That is a skill score in the sense of \citet{gneiting2007}, and like
+skill scores in general \citep{murphy1973} it is improper: by \cref{prop:proper} it pays for
+shading the report toward truths whose information value is small. A constant reference keeps
+propriety \citep{jolliffe2008}, which is what $V$ is. The effect is not academic: across the
 estimated environments in \cref{sec:experiments} the two normalisations of the same
 reference submissions differ by a median of \MedianNormGap{} (\cref{fig:normaliser}).
 Clipping to $[0,1]$ breaks propriety too, which is why only the unclipped value trains.

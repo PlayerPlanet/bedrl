@@ -68,12 +68,12 @@ Media: none (keep the definition text-only).
 ### 3/
 
 ```
-3/ A finding: the common normaliser, dividing by the value of knowing the realised truth, makes the reward improper. The exact posterior is then no longer the best report.
+3/ An old lesson from forecasting: skill scores are improper (Murphy 1973). Dividing each task by the value of knowing its realised truth is one, and our hackathon code did it.
 
-On the same reference submissions, the two normalisations differ by a median of 0.27. Proof in the paper.
+bedrl divides by one constant per task. On the same submissions the two differ by a median of 0.27.
 ```
 
-chars: 278
+chars: 277
 
 Media: `media/normaliser.png`
 Alt text: Scatter plot of the same reference submissions scored two ways, one dot per episode, on the estimated environments. Horizontal axis: the per-task normaliser used in the hackathon version (improper). Vertical axis: the constant normaliser bedrl uses (proper). A grey diagonal marks equal scores. Most dots pile up near the right edge, where the per-task score is close to its maximum, while their proper scores spread much more widely, from near zero to well above the diagonal.
@@ -173,7 +173,7 @@ Media: `media/demo.png` (same alt text as post 1, TO CHECK against the screensho
 
 ## Alternative openers for post 1
 
-### Opener A (leads with the propriety finding)
+### Opener A (leads with propriety)
 
 ```
 1/ If your RL reward divides by the value of knowing the realised truth, it is improper: the exact posterior is no longer the best report.

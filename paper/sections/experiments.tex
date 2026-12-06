@@ -72,7 +72,37 @@ the priced \texttt{photon\_counts}, where the reference also stops when the next
 target-aware information gain no longer covers its price. There greedy design, which ignores
 prices and runs the whole budget, scores slightly higher (\PhotonGreedy{} against
 \PhotonRef{}): stopping when the \emph{next} experiment is not worth its price is itself a
-myopic rule, and the gap is the same lesson as \texttt{sequential\_probes} in another form.
+myopic rule \citep{cheng2025}, and the gap is the same lesson as \texttt{sequential\_probes} in
+another form.
+
+\paragraph{Gates.} \Cref{tab:gates} is \texttt{bedrl check} on every spec with 48 seeds,
+run on a clean Linux clone; \NGatesPass{} of the \NGatesEnvs{} specs pass every gate (the two
+hand-written environments pass too). The failures are the point of the gates. Three hackathon
+families are refused for headroom: on them random experiments are within 0.05 of the reference,
+so training on them would teach little about choosing experiments, and a version-2 variant with
+a smaller budget or a wider design range is the fix. \texttt{sequential\_probes} misses the
+reference bar by design: with two probes even the optimal planner learns only about 80\% of what
+there is to know. Determinism, integrity, propriety and the leak check pass everywhere, and doing
+nothing scores exactly zero on every seed. One instance of \texttt{spec:hyperbolic} first failed
+the normaliser gate, because the Monte Carlo estimate of $V$ had not reached its error target
+at 200{,}000 draws; raising the cap fixed it, and the table shows the rerun.
+
+\begin{table}[t]
+\centering
+\small
+\caption{\texttt{bedrl check} with 48 seeds per spec. Gates: zero (Z), headroom (H), reference
+(R), normaliser (N), proper (P), leak (L), determinism (D), integrity (I). $\Delta$: reference
+minus random; Ref.: mean unclipped reference reward. Source: \texttt{benchmarks/results/checks.json}.}
+\label{tab:gates}
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{ll*{8}{c}rr}
+\toprule
+Spec & Tier & Z & H & R & N & P & L & D & I & $\Delta$ & Ref. \\
+\midrule
+\inputrows{generated/gates_rows}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{Reproducing the hackathon.} The port reproduces the hackathon code's $\theta^\ast$,
 designs, outcomes, posterior predictives and scores to $10^{-12}$ on all twelve of its
