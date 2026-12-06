@@ -188,9 +188,7 @@ def figures(summary: dict) -> None:
     plt.rcParams.update({"font.size": 8, "font.family": "serif", "axes.spines.top": False,
                          "axes.spines.right": False})  # fmt: skip
     envs = list(summary)
-    labels = [
-        e.replace("spec:", "") if e.startswith("spec:") else f"{e}*" for e in envs
-    ]
+    labels = [e.replace("spec:", "") if e.startswith("spec:") else f"{e}*" for e in envs]
     y = np.arange(len(envs))[::-1]
     fig, ax = plt.subplots(figsize=(3.4, 3.5))
     for p, mk, col in (("reference", "o", "#1f4e79"), ("greedy", "^", "#7fa7c9"),
