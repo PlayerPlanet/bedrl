@@ -9,6 +9,14 @@ in every row and grade.
 
 ## [Unreleased]
 
+### Fixed
+
+- The Monte Carlo estimate of the normaliser V now draws up to 2,000,000 prior samples
+  (was 200,000) before giving up on its 0.4% relative-error target. On one of 48 checked
+  instances of `spec:hyperbolic` (seed 6, small and heavy-tailed V) the old cap left a 0.83%
+  error and failed the `normaliser` gate. Other tasks are unchanged: they reach the target
+  earlier.
+
 ## [0.1.0] - 2026-12-06
 
 First public release (alpha).

@@ -1,0 +1,926 @@
+{
+ "_about": "bedrl check --seeds 48 --procs 8 on a clean Linux clone (Linux 6.8, Python 3.12, bedrl 0.1.0, commit 110765c), 2026-12-06. Hand-written hyperbolic and location also ran and passed every gate; their JSON was overwritten by the spec versions of the same name. spec:hyperbolic failed the normaliser gate on one instance (seed 6); fixed after 0.1.0 by raising V_MAX_DRAWS (CHANGELOG, Unreleased).",
+ "spec:damped_oscillation": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.07672701297792514,
+    "ci95": [
+     0.03231565499850038,
+     0.12363629145479249
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.7500471953644405,
+    "mean_raw": 0.8279909608080676
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.003964219927589308
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -2.9013877113318802
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 10.400837674283519,
+    "peek_gain_over_reference": 0.0704997295554195
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.8279909608080676,
+    "mean_clipped": 0.7500471953644405,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.7512639478301425,
+    "mean_clipped": 0.6670893770288009,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.898490690363487,
+    "mean_clipped": 0.7977961931569229,
+    "n": 48
+   }
+  }
+ },
+ "spec:dose_response": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.1813011489810732,
+    "ci95": [
+     0.0981973910506609,
+     0.27110750788992277
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.7208302369369468,
+    "mean_raw": 0.9135982327085038
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.0039888291396280705
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -0.07831372402243791
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 8.206203149439085,
+    "peek_gain_over_reference": 0.062084243236169456
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.9135982327085038,
+    "mean_clipped": 0.7208302369369468,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.7322970837274306,
+    "mean_clipped": 0.6036345542754759,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9756824759446733,
+    "mean_clipped": 0.7629400508557183,
+    "n": 48
+   }
+  }
+ },
+ "spec:exp_decay": {
+  "pass": false,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": false,
+    "reference_minus_random": 0.02359240249180447,
+    "ci95": [
+     0.006551049762495461,
+     0.04160863884772189
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.8463498301683705,
+    "mean_raw": 0.9563029907558702
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.003429975862226333
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -2.901387711331872
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 7.739026386824038,
+    "peek_gain_over_reference": 0.043208730826708064
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.9563029907558702,
+    "mean_clipped": 0.8463498301683705,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.9327105882640657,
+    "mean_clipped": 0.8279550603886578,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9995117215825783,
+    "mean_clipped": 0.8770673022867497,
+    "n": 48
+   }
+  }
+ },
+ "spec:hyperbolic": {
+  "pass": false,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.36002652302198235,
+    "ci95": [
+     0.2621330207574043,
+     0.4654263975490747
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.6847305443610484,
+    "mean_raw": 0.9014262720128804
+   },
+   "normaliser": {
+    "pass": false,
+    "max_relative_se": 0.008258768756119014
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -0.014074752408460053
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 9.42553752460189,
+    "peek_gain_over_reference": 0.020922114236938794
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.9014262720128804,
+    "mean_clipped": 0.6847305443610484,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.541399748990898,
+    "mean_clipped": 0.4451440658511732,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9223483862498192,
+    "mean_clipped": 0.6977379153945757,
+    "n": 48
+   }
+  }
+ },
+ "spec:item_response": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.1275814246754916,
+    "ci95": [
+     0.06416492471704319,
+     0.21189919705181318
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.6088131435974865,
+    "mean_raw": 0.866854443442349
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.003998149209262962
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -0.10239081912791181
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 8.384087000668172,
+    "peek_gain_over_reference": 0.05358571860935979
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.866854443442349,
+    "mean_clipped": 0.6088131435974865,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.7392730187668572,
+    "mean_clipped": 0.5432390288685136,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9204401620517088,
+    "mean_clipped": 0.6374211837431484,
+    "n": 48
+   }
+  }
+ },
+ "spec:location": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.41165294557428966,
+    "ci95": [
+     0.2808945568393582,
+     0.5751783049407994
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.7933205206967914,
+    "mean_raw": 1.0120269008872003
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.0039832451045643145
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -2.901387711331889
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 11.879320416497261,
+    "peek_gain_over_reference": 0.008385576046142651
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 1.0120269008872003,
+    "mean_clipped": 0.7933205206967914,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.6003739553129108,
+    "mean_clipped": 0.562320056408106,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 1.020412476933343,
+    "mean_clipped": 0.7961303535234014,
+    "n": 48
+   }
+  }
+ },
+ "spec:logistic_growth": {
+  "pass": false,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": false,
+    "reference_minus_random": 0.029676180634302735,
+    "ci95": [
+     0.007692491612030796,
+     0.05447286310901796
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.8794975138713935,
+    "mean_raw": 0.940357460082415
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.00216693266734097
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -2.9013877113318447
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 8.002375529269418,
+    "peek_gain_over_reference": 0.03954932213790907
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.940357460082415,
+    "mean_clipped": 0.8794975138713935,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.9106812794481124,
+    "mean_clipped": 0.8607806634953145,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9799067822203241,
+    "mean_clipped": 0.9074443578706651,
+    "n": 48
+   }
+  }
+ },
+ "spec:michaelis_menten": {
+  "pass": false,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": false,
+    "reference_minus_random": 0.035387488689479385,
+    "ci95": [
+     0.018513922383482862,
+     0.05482999465203973
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.8725374572956487,
+    "mean_raw": 0.8921565111449622
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.0031244313832759045
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -2.9013877113317976
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 7.199905520590671,
+    "peek_gain_over_reference": 0.024799837637424993
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.8921565111449622,
+    "mean_clipped": 0.8725374572956487,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.8567690224554827,
+    "mean_clipped": 0.8423396611775092,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9169563487823872,
+    "mean_clipped": 0.893118652590565,
+    "n": 48
+   }
+  }
+ },
+ "spec:peak_location": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.12761359223103544,
+    "ci95": [
+     0.09457450432807644,
+     0.1630249645931179
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.860184131526928,
+    "mean_raw": 0.9549836844950234
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.00381400469930131
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -2.9013877113318784
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 10.998808092676288,
+    "peek_gain_over_reference": 0.03655110566138686
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.9549836844950234,
+    "mean_clipped": 0.860184131526928,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.8273700922639878,
+    "mean_clipped": 0.7592948288603659,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9915347901564102,
+    "mean_clipped": 0.8867349231787429,
+    "n": 48
+   }
+  }
+ },
+ "spec:photon_counts": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.14228555238052867,
+    "ci95": [
+     0.060975460691970004,
+     0.24756776389261181
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.5684194135866227,
+    "mean_raw": 0.9790294941021284
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.0039952202295163875
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -0.0952566792142111
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 8.433275543774517,
+    "peek_gain_over_reference": 0.08336850544434038
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.9790294941021284,
+    "mean_clipped": 0.5684194135866227,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.8367439417215996,
+    "mean_clipped": 0.460953721406215,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 1.0623979995464687,
+    "mean_clipped": 0.625852857446517,
+    "n": 48
+   }
+  }
+ },
+ "spec:psychometric": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.11005092180204397,
+    "ci95": [
+     0.042291774049026155,
+     0.18595827730451644
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.6088368835709533,
+    "mean_raw": 0.9610109967497613
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.003977870919882782
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -0.07008495752626359
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 8.752996809417528,
+    "peek_gain_over_reference": 0.07536129278962367
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.9610109967497613,
+    "mean_clipped": 0.6088368835709533,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.8509600749477174,
+    "mean_clipped": 0.5565711679437525,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 1.036372289539385,
+    "mean_clipped": 0.6568969379340944,
+    "n": 48
+   }
+  }
+ },
+ "spec:reactor_fault": {
+  "pass": true,
+  "tier": "certified",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.3171533863387632,
+    "ci95": [
+     0.19624256781400135,
+     0.4522385189908225
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.7989199440208189,
+    "mean_raw": 0.827048694158583
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.0
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": 0.0
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 16.8808224112512,
+    "peek_gain_over_reference": 0.17294815725052382
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.827048694158583,
+    "mean_clipped": 0.7989199440208189,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.5098953078198196,
+    "mean_clipped": 0.5246059901896962,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9999968514091068,
+    "mean_clipped": 0.9317994993768011,
+    "n": 48
+   }
+  }
+ },
+ "spec:sequential_probes": {
+  "pass": false,
+  "tier": "certified",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.3594562689214745,
+    "ci95": [
+     0.2206820301520771,
+     0.5302144306006172
+    ]
+   },
+   "reference": {
+    "pass": false,
+    "mean_clipped": 0.7960963056488314,
+    "mean_raw": 0.7960963056488314
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.0
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -0.1605083345982951
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 11.805632753918191,
+    "peek_gain_over_reference": 0.20390152968172148
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.7960963056488314,
+    "mean_clipped": 0.7960963056488314,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.4366400367273567,
+    "mean_clipped": 0.5100258645052721,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9999978353305529,
+    "mean_clipped": 0.9999978353305529,
+    "n": 48
+   }
+  }
+ }
+}

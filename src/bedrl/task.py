@@ -35,7 +35,7 @@ BUDGET = 10
 EPS = 1e-3  # identify: q~ = (1 - EPS) q + EPS p0
 V_DRAWS = 20_000
 V_REL_SE = 0.004
-V_MAX_DRAWS = 200_000
+V_MAX_DRAWS = 2_000_000
 
 
 @dataclass
