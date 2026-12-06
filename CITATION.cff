@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "bedrl: reinforcement-learning environments for Bayesian experimental design"
+abstract: >-
+  bedrl turns a Bayesian experimental design problem, written as a short declarative spec or a
+  Python simulator, into an environment for agents: the agent runs experiments on a hidden
+  system and submits a distribution or a decision, and the reward is a proper score computed
+  exactly under the hidden truth, normalised so that the prior scores 0. It started as the
+  3-Sigma entry at Junction 2026.
+authors:
+  - family-names: Kiirikki
+    given-names: Konsta
+  - family-names: Juhava
+    given-names: Nikolas
+  - family-names: Li
+    given-names: Qilun
+  - family-names: Laakso
+    given-names: Atte
+license: MIT
+repository-code: "https://github.com/PlayerPlanet/bedrl"
+keywords:
+  - bayesian experimental design
+  - reinforcement learning
+  - proper scoring rules
+  - agent evaluation
+  - expected information gain

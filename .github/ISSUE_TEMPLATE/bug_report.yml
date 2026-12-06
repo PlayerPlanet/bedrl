@@ -1,0 +1,48 @@
+name: Bug report
+description: Report something that is broken, scores wrongly, or can be gamed.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. For usage questions, please use
+        [Discussions](https://github.com/PlayerPlanet/bedrl/discussions) instead.
+        A way for an agent to score above the reference without the information
+        (a reward hack) is a bug: report it here unless it exposes hidden state of deployed
+        tasks, in which case see SECURITY.md.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproducible example
+      description: >-
+        Self-contained code (and the spec file, if any) that reproduces the problem, with fixed
+        seeds.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: traceback
+    attributes:
+      label: Error output or traceback
+      render: text
+  - type: input
+    id: bedrl-version
+    attributes:
+      label: bedrl version
+      description: 'Output of `python -c "import bedrl; print(bedrl.__version__)"`'
+    validations:
+      required: true
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version and operating system
+      placeholder: "3.12.7, Ubuntu 24.04"
+    validations:
+      required: true

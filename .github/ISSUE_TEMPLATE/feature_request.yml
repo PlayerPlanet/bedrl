@@ -1,0 +1,32 @@
+name: Feature request or new lab
+description: Suggest a feature, an observation family, a target, or a problem you want to map to a spec.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: >-
+        What are you trying to model? What is hidden, what can be chosen per experiment, what is
+        observed, and what counts as success?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: >-
+        How should it work? If the spec syntax cannot express your problem, say which part
+        (prior, design space, observation family, protocol, target).
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to open a pull request for this.

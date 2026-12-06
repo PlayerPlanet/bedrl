@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bedrl"
+dynamic = ["version"]
+description = "Reinforcement-learning environments for Bayesian experimental design, graded exactly against the true model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+  { name = "Konsta Kiirikki" },
+  { name = "Nikolas Juhava" },
+  { name = "Qilun Li" },
+  { name = "Atte Laakso" },
+]
+keywords = [
+  "bayesian experimental design",
+  "reinforcement learning",
+  "environments",
+  "proper scoring rules",
+  "agents",
+  "benchmark",
+]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Typing :: Typed",
+]
+dependencies = ["numpy>=1.23", "scipy>=1.10", "pyyaml>=6"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+gym = ["gymnasium>=1.0"]
+mcp = ["mcp>=1.2"]
+
+[project.scripts]
+bedrl = "bedrl.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/PlayerPlanet/bedrl"
+Documentation = "https://github.com/PlayerPlanet/bedrl#readme"
+Issues = "https://github.com/PlayerPlanet/bedrl/issues"
+Changelog = "https://github.com/PlayerPlanet/bedrl/blob/main/CHANGELOG.md"
+
+[tool.hatch.version]
+path = "src/bedrl/__init__.py"
+
+[tool.hatch.build.targets.sdist]
+exclude = ["_origin", ".github", "benchmarks/out"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bedrl"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["_origin", "*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
