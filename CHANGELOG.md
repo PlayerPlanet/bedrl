@@ -9,6 +9,13 @@ in every row and grade.
 
 ## [Unreleased]
 
+### Added
+
+- `exp_decay_v2`, `logistic_growth_v2`, `michaelis_menten_v2`: version-2 variants of the
+  three hackathon specs that fail the headroom gate (random experiments nearly match the
+  reference). Five measurements instead of ten and wider priors; the v1 files are unchanged so
+  hackathon rows still regrade.
+
 ### Fixed
 
 - The Monte Carlo estimate of the normaliser V now draws up to 2,000,000 prior samples

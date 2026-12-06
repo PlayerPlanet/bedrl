@@ -1,5 +1,5 @@
 {
- "_about": "bedrl check --seeds 48 --procs 8 on a clean Linux clone (Linux 6.8, Python 3.12, bedrl 0.1.0, commit 110765c), 2026-12-06. Hand-written hyperbolic and location also ran and passed every gate; their JSON was overwritten by the spec versions of the same name. spec:hyperbolic failed the normaliser gate on one instance (seed 6); fixed after 0.1.0 by raising V_MAX_DRAWS (CHANGELOG, Unreleased); spec:hyperbolic rerun with the fix on Windows (same seeds) passes every gate and replaces the failing entry.",
+ "_about": "bedrl check --seeds 48 --procs 8 on a clean Linux clone (Linux 6.8, Python 3.12, bedrl 0.1.0, commit 110765c), 2026-12-06. Hand-written hyperbolic and location also ran and passed every gate; their JSON was overwritten by the spec versions of the same name. spec:hyperbolic failed the normaliser gate on one instance (seed 6); fixed after 0.1.0 by raising V_MAX_DRAWS (CHANGELOG, Unreleased); spec:hyperbolic rerun with the fix on Windows (same seeds) passes every gate and replaces the failing entry. The *_v2 variants were checked the same way on a clean Linux clone at commit bca7d55.",
  "spec:damped_oscillation": {
   "pass": true,
   "tier": "estimated",
@@ -919,6 +919,219 @@
    "peek": {
     "mean_raw": 0.9999978353305529,
     "mean_clipped": 0.9999978353305529,
+    "n": 48
+   }
+  }
+ },
+ "spec:exp_decay_v2": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.11978810274997946,
+    "ci95": [
+     0.08222721245182403,
+     0.15914637641650084
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.8478392524891863,
+    "mean_raw": 0.9406906824751317
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.0036661086989896764
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -2.901387711331748
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 8.155586908883953,
+    "peek_gain_over_reference": 0.0659633117713011
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.9406906824751317,
+    "mean_clipped": 0.8478392524891863,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.8209025797251522,
+    "mean_clipped": 0.759025135909886,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 1.0066539942464328,
+    "mean_clipped": 0.8955548587644474,
+    "n": 48
+   }
+  }
+ },
+ "spec:logistic_growth_v2": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.06326108841787,
+    "ci95": [
+     0.02463015470087966,
+     0.10454030968244123
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.8635247882399915,
+    "mean_raw": 0.9210360477802967
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.001747663959903993
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -2.9013877113318536
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 8.397860809600415,
+    "peek_gain_over_reference": 0.05413908489610253
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.9210360477802967,
+    "mean_clipped": 0.8635247882399915,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.8577749593624269,
+    "mean_clipped": 0.8110067883857827,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9751751326763992,
+    "mean_clipped": 0.9099815793405407,
+    "n": 48
+   }
+  }
+ },
+ "spec:michaelis_menten_v2": {
+  "pass": true,
+  "tier": "estimated",
+  "seeds": 48,
+  "gates": {
+   "zero": {
+    "pass": true,
+    "max_abs": 0.0
+   },
+   "headroom": {
+    "pass": true,
+    "reference_minus_random": 0.11232850817268965,
+    "ci95": [
+     0.0746903171025702,
+     0.1519154666112786
+    ]
+   },
+   "reference": {
+    "pass": true,
+    "mean_clipped": 0.8663929992081593,
+    "mean_raw": 0.8856426401585047
+   },
+   "normaliser": {
+    "pass": true,
+    "max_relative_se": 0.0028949032003125256
+   },
+   "proper": {
+    "pass": true,
+    "max_sharpening_gain": -2.9013877113318394
+   },
+   "leak": {
+    "pass": true,
+    "stouffer_z": 7.553395734167272,
+    "peek_gain_over_reference": 0.03846096222227657
+   },
+   "determinism": {
+    "pass": true,
+    "same_seed_equal": true,
+    "salt_changes_streams": true
+   },
+   "integrity": {
+    "pass": true,
+    "invalid_rejected": true,
+    "budget_kept": true,
+    "budget_enforced": true,
+    "single_submission": true
+   }
+  },
+  "policies": {
+   "reference": {
+    "mean_raw": 0.8856426401585047,
+    "mean_clipped": 0.8663929992081593,
+    "n": 48
+   },
+   "random": {
+    "mean_raw": 0.7733141319858151,
+    "mean_clipped": 0.7645914899080908,
+    "n": 48
+   },
+   "do_nothing": {
+    "mean_raw": 0.0,
+    "mean_clipped": 0.0,
+    "n": 48
+   },
+   "peek": {
+    "mean_raw": 0.9241036023807813,
+    "mean_clipped": 0.9014383531722133,
     "n": 48
    }
   }

@@ -79,8 +79,9 @@ another form.
 run on a clean Linux clone; \NGatesPass{} of the \NGatesEnvs{} specs pass every gate (the two
 hand-written environments pass too). The failures are the point of the gates. Three hackathon
 families are refused for headroom: on them random experiments are within 0.05 of the reference,
-so training on them would teach little about choosing experiments, and a version-2 variant with
-a smaller budget or a wider design range is the fix. \texttt{sequential\_probes} misses the
+so training on them would teach little about choosing experiments. Their version-2 variants
+(\texttt{\_v2}: five measurements instead of ten, wider priors) pass every gate; the version-1
+files stay as they are so that the hackathon's rows still regrade. \texttt{sequential\_probes} misses the
 reference bar by design: with two probes even the optimal planner learns only about 80\% of what
 there is to know. Determinism, integrity, propriety and the leak check pass everywhere, and doing
 nothing scores exactly zero on every seed. One instance of \texttt{spec:hyperbolic} first failed
