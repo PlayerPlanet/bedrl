@@ -1,7 +1,11 @@
 # Architecture
 
-**Status: not built.** This note describes the design that `src/bedrl/` implements as it is
-ported from the Junction 2026 repository
+**Status (0.1.0): partly built.** Built: sections 2 and 3 for predict and identify targets,
+the formula route of section 4 (version 1 and 2 specs, without `model.python`), the gates of
+section 6, the adapters of section 7 and the golden files of section 8. Not built: decide
+targets, the simulator route (`model.python`, simulation-based posteriors and Monte Carlo
+predict targets) and mixed discrete/continuous hidden states. The design was ported from the
+Junction 2026 repository
 [3-sigma-junction26](https://github.com/PlayerPlanet/3-sigma-junction26). Paths such as
 `bayesenv/spec.py` refer to that repository; a copy is in the git-ignored `_origin/`.
 

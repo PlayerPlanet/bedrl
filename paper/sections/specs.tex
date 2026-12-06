@@ -1,0 +1,58 @@
+\section{Specs, tiers and gates}
+\label{sec:specs}
+
+\paragraph{Specs.} A spec is a YAML file with six parts that map a problem onto the reward of
+\cref{sec:reward}: unknowns (\texttt{params} with priors, or named \texttt{hypotheses}), the
+\texttt{design} space with optional constraints, the \texttt{observation} family and its
+mean, probability or rate as an expression, the \texttt{protocol} (budget and price), the
+\texttt{target} (\texttt{predict} or \texttt{identify}) and the \texttt{text} an agent reads.
+The chemistry lab of our hackathon entry, a reactor with seven candidate faults that all act
+through the rate constant, becomes
+\begin{small}
+\begin{verbatim}
+hypotheses:
+  nominal:       {prior: 0.25}
+  catalyst_mild: {prior: 0.125, set: {decay: 0.95}}
+  temp_high:     {prior: 0.125, set: {dT: 3}}     # ... four more
+derived:
+  k: "5.0e6 * exp(-50000 / (8.314 * (T + dT))) * maximum(scale * c - delta, 0) * decay ** run"
+observation: {family: gaussian, mean: "1 - exp(-k * t)", sd: 0.06}
+target: {kind: identify}
+\end{verbatim}
+\end{small}
+\noindent where \texttt{run} is the experiment index. Expressions are parsed with Python's
+\texttt{ast} module and run by a whitelisted tree-walker: arithmetic, single comparisons, the
+names in scope and a fixed list of functions; anything else is a load-time error, and spec text
+is never passed to \texttt{eval}. Loading also evaluates the model at prior draws and at the
+corners of the design box and refuses non-finite values, probabilities outside $[0,1]$ and
+outcome scales that would collide with the grader's clip on submitted standard deviations.
+
+\paragraph{Synthetic tasks.} A \texttt{randomize} block draws prior hyper-parameters, noise
+levels, display names and units per instance. An instance is fixed by the spec's name, its
+content hash and an instance number, so \texttt{spec:dose\_response@b3eaab891e98\#41} names
+the same task on every machine; $\theta^\ast$, the evaluation designs and the outcome noise
+come from the task seed and an optional secret salt, without which $\theta^\ast$ could be
+recomputed from public code.
+
+\paragraph{Tiers.} When the hidden state ranges over finitely many hypotheses, the posterior is
+computed by enumeration and expected information gains by exact summation (Bernoulli, Poisson)
+or Gauss--Hermite quadrature (Gaussian). Such specs are \emph{certified}: every number in an
+attribution is exact. Otherwise the reference posterior is a particle approximation with
+random-walk rejuvenation \citep{chopin2002}, and the spec is \emph{estimated}. In both tiers
+the reward itself uses only $\theta^\ast$ and the submission. An approximate posterior affects
+the reference policy and the reported attributions, never the reward.
+
+\paragraph{Reference.} The reference policy designs experiments greedily by expected
+information gain and submits its posterior predictive; on certified Bernoulli specs small
+enough for exact dynamic programming it plans optimally over the remaining budget instead.
+
+\paragraph{Gates.} \texttt{bedrl check} runs, on paired seeds: \emph{zero} (do-nothing scores
+exactly 0); \emph{headroom} (the reference beats random experiments, with a paired bootstrap
+95\% interval excluding 0 and a difference of at least 0.05); \emph{reference} (mean reward at
+least 0.8); \emph{normaliser} (Monte Carlo standard error of $V$ below 0.5\% of $V$);
+\emph{proper} (given each episode's data, sharpening the posterior never raises its
+posterior-expected score); \emph{leak} (an agent that reads $\theta^\ast$ is flagged by a
+posterior predictive check \citep{gelman1996} of its score advantage, combined over seeds by
+Stouffer's method, unless peeking gains less than 0.05); \emph{determinism} and
+\emph{integrity} (same seed and salt give the same task, another salt does not; invalid
+designs are rejected without using budget; budget and single submission are enforced in code).

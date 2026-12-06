@@ -70,3 +70,6 @@ extend-exclude = ["_origin", "*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+# zip() pairs arrays whose lengths are checked where they are built; long lines are left to the
+# formatter (it does not split strings).
+ignore = ["B905", "E501"]

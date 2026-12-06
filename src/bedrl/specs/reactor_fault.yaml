@@ -1,0 +1,39 @@
+# The 3-Sigma chemistry lab as a spec: one of seven reactor faults is true; identify it.
+# Every fault acts through the rate constant, so a single condition cannot tell them apart:
+# they differ in how the slowdown depends on temperature, concentration and the run number.
+bedspec: 2
+name: reactor_fault
+hypotheses:
+  nominal:         {prior: 0.25,  description: "No fault: the reactor does exactly what is set."}
+  catalyst_mild:   {prior: 0.125, set: {decay: 0.95}, description: "Catalyst slowly deactivates: rate x 0.95**run."}
+  catalyst_severe: {prior: 0.125, set: {decay: 0.85}, description: "Catalyst quickly deactivates: rate x 0.85**run."}
+  temp_high:       {prior: 0.125, set: {dT: 3},       description: "Thermocouple reads low: actual temperature = set + 3 K."}
+  temp_low:        {prior: 0.125, set: {dT: -3},      description: "Thermocouple reads high: actual temperature = set - 3 K."}
+  stock_dilute:    {prior: 0.125, set: {scale: 0.88}, description: "Reagent stock mis-made: actual concentration = 0.88 x set."}
+  impurity:        {prior: 0.125, set: {delta: 0.03}, description: "An impurity consumes 0.03 M: actual concentration = max(set - 0.03, 0)."}
+params:
+  dT:    {prior: fixed, value: 0}
+  scale: {prior: fixed, value: 1}
+  delta: {prior: fixed, value: 0}
+  decay: {prior: fixed, value: 1}
+derived:
+  k: "5.0e6 * exp(-50000 / (8.314 * (T + dT))) * maximum(scale * c - delta, 0) * decay ** run"
+design:
+  T: {low: 300, high: 380}
+  t: {low: 1, high: 120, scale: log}
+  c: {low: 0.05, high: 1, scale: log}
+observation:
+  family: gaussian
+  mean: "1 - exp(-k * t)"
+  sd: 0.06
+protocol:
+  budget: 10
+target:
+  kind: identify
+text:
+  story: >-
+    You operate a reactor running A -> B with a co-reagent. Each experiment sets the
+    temperature {T} (K), the reaction time {t} (min) and the co-reagent concentration {c} (M),
+    and returns the measured fraction of A converted. Experiments are numbered run = 0, 1, ...
+    in the order you run them.
+  outcome: "The outcome is the measured yield (a fraction, with assay noise)."

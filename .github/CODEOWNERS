@@ -1,0 +1,7 @@
+# Changes to the scoring math or the expression interpreter need the maintainer's review
+# (docs/ARCHITECTURE.md, section 10).
+*                              @PlayerPlanet
+/src/bedrl/families.py         @PlayerPlanet
+/src/bedrl/task.py             @PlayerPlanet
+/src/bedrl/expr.py             @PlayerPlanet
+/tests/golden/                 @PlayerPlanet

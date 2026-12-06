@@ -1,0 +1,17 @@
+bedspec: 2
+name: dose_finding
+params:
+  ec50:  {prior: loguniform, low: 0.1, high: 100}
+  slope: {prior: normal, mean: 3.0, sd: 1.0, min: 1.0}
+design:
+  dose: {low: 0.01, high: 1000, scale: log}
+observation:
+  family: bernoulli
+  p: "0.02 + 0.96 / (1 + (ec50 / dose) ** slope)"
+protocol: {budget: 10, price: 0.01}
+target: {kind: predict, n_eval: 30}
+text:
+  story: "Each patient receives a {dose} (mg) of the compound and either responds or not."
+  outcome: "The outcome is 1 if the patient responds, else 0."
+randomize:
+  priors: {ec50.high: [30, 300]}

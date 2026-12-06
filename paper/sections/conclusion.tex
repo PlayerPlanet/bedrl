@@ -1,0 +1,20 @@
+\section{Limitations and outlook}
+\label{sec:conclusion}
+
+The reward is exact, but only for what a spec can express: independent priors, closed-form
+likelihoods in four families, and finite hypothesis sets with fixed parameters. Decision
+targets with a general utility (our credit-desk task), mixed discrete and continuous hidden
+states, and simulator-only models are designed (the architecture notes in the repository say
+how they keep the reward exact) but not built. For simulators the plan is to score prediction
+targets on one fixed, salted sample of outcomes, so that Monte Carlo error is shared by all
+agents and never favours one; the reference would then use simulation-based inference
+\citep{cranmer2020}. Myopic regret is only a diagnostic; exact non-myopic attribution is
+available only where dynamic programming is, which is on very small problems. Our reference
+uses greedy design elsewhere, so ``beats the reference'' is not ``optimal''. Finally, the
+gates are statistical: a spec can pass them and still be a poor training environment for
+reasons they do not measure, and reward hacking \citep{skalse2022} through channels the
+attacks do not cover remains possible.
+
+What the library offers is a reward that is computed rather than judged, proper by
+construction, zero for doing nothing and comparable across tasks, with an account of where
+every point was lost. Mapping a new problem takes a YAML file and \texttt{bedrl check}.

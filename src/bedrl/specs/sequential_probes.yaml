@@ -1,0 +1,32 @@
+# A certified regression spec: here the greedy (myopic) choice of experiment is provably beaten
+# by planning over the budget. Probe 1 has the highest immediate information gain (0.443 nats),
+# but starting with probe 2 (0.391 nats) sets up a better second probe: 0.914 against 0.774
+# nats of expected information over the two probes. bedrl's tests assert that the terminal reward ranks the optimal
+# policy above greedy design, so no myopic signal can creep into the reward unnoticed.
+bedspec: 2
+name: sequential_probes
+hypotheses:
+  fault_a: {prior: 0.25, set: {s0: 0.5,  s1: 0.97, s2: 0.5,  s3: 0.97}}
+  fault_b: {prior: 0.25, set: {s0: 0.8,  s1: 0.97, s2: 0.97, s3: 0.5}}
+  fault_c: {prior: 0.25, set: {s0: 0.8,  s1: 0.03, s2: 0.97, s3: 0.03}}
+  fault_d: {prior: 0.25, set: {s0: 0.97, s1: 0.97, s2: 0.03, s3: 0.03}}
+params:
+  s0: {prior: fixed, value: 0.5}
+  s1: {prior: fixed, value: 0.5}
+  s2: {prior: fixed, value: 0.5}
+  s3: {prior: fixed, value: 0.5}
+design:
+  probe: {low: 0, high: 3, integer: true}
+observation:
+  family: bernoulli
+  p: "where(probe < 0.5, s0, where(probe < 1.5, s1, where(probe < 2.5, s2, s3)))"
+protocol:
+  budget: 2
+target:
+  kind: identify
+text:
+  story: >-
+    A device has exactly one of four faults. Each experiment applies one of four probes
+    ({probe} = 0, 1, 2 or 3); the device lights up with a probability that depends on the
+    fault and the probe. You may apply two probes.
+  outcome: "The outcome is 1 if the device lights up, else 0."

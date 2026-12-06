@@ -1,0 +1,61 @@
+\section{The reward}
+\label{sec:reward}
+
+A task fixes a hidden truth $\theta^\ast$ drawn from the prior $p(\theta)$, an experiment
+budget, and, for prediction targets, $m$ evaluation designs $x^\ast_{1:m}$ that stay hidden
+until the experiments end. The agent runs experiments $x_1, x_2, \dots$ and observes
+$y_t \sim p(y \mid x_t, \theta^\ast)$; then it submits a distribution $q$.
+
+\paragraph{Score.} For a \emph{predict} target $q = (q_1,\dots,q_m)$ is a distribution over the
+outcome at each evaluation design and
+\begin{equation}
+  S(q;\theta) = \frac{1}{m}\sum_{j=1}^m \E_{y\sim p(y\mid x^\ast_j,\theta)}\bigl[\log q_j(y)\bigr].
+  \label{eq:score}
+\end{equation}
+For an \emph{identify} target the hidden state is one of finitely many hypotheses $h$ and
+$S(q;h) = \log \tilde q(h)$ with $\tilde q = (1-\varepsilon) q + \varepsilon p_0$,
+$\varepsilon = 10^{-3}$, so a confident wrong answer costs at most $\log(1/\varepsilon)$. The
+expectation in \eqref{eq:score} is exact: in closed form for Bernoulli, Gaussian and binned
+submissions and by truncated summation for Poisson ones. Nothing is sampled, so two agents
+that submit the same $q$ get the same reward whatever the outcome noise would have been.
+
+\paragraph{Normalisation.} Let $p_0$ be the prior predictive (the do-nothing submission) and
+\begin{equation}
+  V = \E_{\theta\sim p(\theta)}\bigl[S(p(\cdot\mid\theta);\theta) - S(p_0;\theta)\bigr],
+  \qquad
+  R = \frac{S(q;\theta^\ast) - S(p_0;\theta^\ast)}{V} - \sum_t \kappa(x_t).
+  \label{eq:reward}
+\end{equation}
+$V$ is the prior-expected value of knowing the truth; it depends on the evaluation designs but
+not on $\theta^\ast$. Doing nothing scores exactly $R=0$, and knowing the truth scores 1 on
+average over tasks. $\kappa(x)$ is the price of an experiment, stated in the same unit: a
+fraction of the task's information value. The trainable reward is $R$ itself; a clipped copy
+in $[0,1]$ is reported for leaderboards only.
+
+\begin{proposition}[Propriety]
+\label{prop:proper}
+Given any data $D$, let $\pi(\theta)=p(\theta\mid D)$. With the constant normaliser $V$, the
+submission maximising $\E_{\theta\sim\pi}[R]$ is the posterior predictive (for identify
+targets, the posterior up to the $O(\varepsilon)$ mixing). With a normaliser $V(\theta)$ that
+depends on the truth, the maximiser is instead the predictive of the reweighted posterior
+$\pi(\theta)/V(\theta)$.
+\end{proposition}
+
+\begin{proof}
+For each design, $\E_{\theta\sim\pi}[S(q;\theta)/V(\theta)] = c\,\E_{y\sim \tilde p}[\log q(y)]$
+with $\tilde p(y) \propto \int \pi(\theta)\,p(y\mid\theta)/V(\theta)\,d\theta$ and $c>0$; terms
+not involving $q$ do not affect the maximiser. By Gibbs' inequality the maximiser over all
+distributions is $q=\tilde p$ \citep{good1952,gneiting2007}, which is the posterior predictive
+exactly when $V$ is constant in $\theta$.
+\end{proof}
+
+The common alternative, used by the hackathon version of this library, divides by
+$S(p(\cdot\mid\theta^\ast);\theta^\ast) - S(p_0;\theta^\ast)$ so that knowing the truth scores
+exactly 1 in every episode. By \cref{prop:proper} that reward pays for shading the report
+toward truths whose information value is small. The effect is not academic: across the
+estimated environments in \cref{sec:experiments} the two normalisations of the same
+reference submissions differ by a median of \MedianNormGap{} (\cref{fig:normaliser}).
+Clipping to $[0,1]$ breaks propriety too, which is why only the unclipped value trains.
+For a submission family that cannot represent the truth, such as a Gaussian for a bimodal
+outcome, ``knowing the truth'' means the best member of the family; the binned family exists
+so that this best member is exact and can approach the truth.

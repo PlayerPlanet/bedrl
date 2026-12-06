@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+
+% ---------------------------------------------------------------------------
+% bedrl: Exact, Proper Rewards for Bayesian Experimental Design Environments
+% arXiv primary category: cs.LG (cross-list stat.ML, stat.ME)
+% ---------------------------------------------------------------------------
+
+\usepackage{arxiv}
+\input{preamble}
+
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{hyperref}
+\usepackage[capitalize]{cleveref}
+
+% Every benchmark number in the text comes from benchmarks/report.py.
+\input{generated/results}
+
+\title{bedrl: Exact, Proper Rewards for\ Bayesian Experimental Design Environments}
+\author{Konsta Kiirikki, Nikolas Juhava, Qilun Li, Atte Laakso \\
+  Team 3-Sigma \\ \texttt{https://github.com/PlayerPlanet/bedrl}}
+\date{December 2026}
+\setlength{\droptitle}{-5em}
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt plus 1pt}
+
+\hypersetup{
+  pdftitle={bedrl: Exact, Proper Rewards for Bayesian Experimental Design Environments},
+  pdfauthor={Konsta Kiirikki, Nikolas Juhava, Qilun Li, Atte Laakso},
+  pdfkeywords={Bayesian experimental design, reinforcement learning, proper scoring rules,
+    reward design, expected information gain},
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reinforcement learning on scientific and decision-making tasks needs rewards that cannot be
+gamed and that say why an agent lost. Rewards computed from one sampled outcome are noisy and
+reward lucky guesses, and model-based judges neither scale nor prove anything. We describe
+\textsf{bedrl}, an open-source library that turns a Bayesian experimental design problem,
+written as a short declarative spec, into an environment whose reward is computed exactly
+under the hidden truth. An agent runs experiments, then submits a distribution over future
+outcomes or over named hypotheses; the reward is its expected log score under the true data
+distribution, shifted so that the prior scores exactly zero and divided by one constant per
+task, the prior-expected value of knowing the truth. We show that this constant matters:
+dividing by the value of knowing the \emph{realised} truth, as is common, makes the reward
+improper, so that reporting the exact posterior is no longer optimal. Prices for experiments
+are stated in the same information units, every grade splits the loss into what the
+experiments were worth and what the agent did with them, and on specs with finitely many
+hypotheses a potential-based dense reward is exact. Per-experiment regret against the best
+single next experiment is reported but never used as a reward, because a myopic signal trains
+myopic agents; a bundled regression spec where greedy design is provably beaten guards this.
+On \NEnvs{} bundled environments and \NSeeds{} seeds each, doing nothing scores exactly zero
+in all \NEpisodesNothing{} episodes, the reference beats random experiments with a paired
+confidence interval excluding zero on \NRefBeatsRandom{} of them, and the gates flag
+\NHeadroomLow{} families whose design headroom is below 0.05.
+\end{abstract}
+\keywords{Bayesian experimental design, reinforcement learning, proper scoring rules,
+reward design, expected information gain}
+
+\input{sections/introduction}
+\input{sections/reward}
+\input{sections/specs}
+\input{sections/attribution}
+\input{sections/experiments}
+\input{sections/conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

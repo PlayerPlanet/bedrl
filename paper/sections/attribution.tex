@@ -1,0 +1,48 @@
+\section{Attribution, and why it must not train}
+\label{sec:attribution}
+
+\paragraph{Where the score went.} Let $p_D$ be the posterior predictive after the agent's data.
+Every grade reports
+\begin{equation}
+  R = \underbrace{\frac{S(p_D;\theta^\ast) - S(p_0;\theta^\ast)}{V}}_{\text{design}}
+    + \underbrace{\frac{S(q;\theta^\ast) - S(p_D;\theta^\ast)}{V}}_{\text{inference}}
+    - \text{spend},
+\end{equation}
+an exact identity. The design term is what the experiments were worth to a Bayesian; the
+inference term, at most zero in expectation by \cref{prop:proper}, is what the agent lost
+turning data into a belief. The hackathon credit-desk task showed why the split matters:
+frontier agents decided almost perfectly and lost by overpaying for information.
+
+\paragraph{Myopic regret.} For each experiment $t$ we compare the target-aware information gain
+of the chosen design with that of the best of a candidate set, under the posterior before
+step $t$, minus the price:
+$\mathrm{regret}_t = \max_{x \in C \cup \{\text{stop}\}} [g_t(x)/V - \kappa(x)] - [g_t(x_t)/V - \kappa(x_t)]$.
+Target-aware means the gain is measured for what the reward pays for: information about $h$
+for identify targets, and expected predictive information gain \citep{bickfordsmith2023} at
+designs distributed like the hidden evaluation designs for predict targets. Stopping early is
+a decision too, with value 0. On certified specs these numbers are exact.
+
+Myopic regret is a diagnostic, not a proof. The best single next experiment is not the best
+experiment over a budget: information gain is adaptive-submodular in many problems, which
+makes greedy design near-optimal \citep{golovin2011}, but not in all, and non-myopic design
+can be strictly better \citep{huan2016,foster2021}. If myopic regret were used as a reward,
+it would train agents to avoid exactly the experiments that look poor now and pay off later.
+\textsf{bedrl} therefore reports it in every grade and exposes it nowhere as a reward.
+
+\paragraph{A regression spec.} \texttt{spec:sequential\_probes} has four equally likely faults
+and four probes with response probabilities in $\{0.03, 0.5, 0.8, 0.97\}$, and a budget of two.
+Probe 1 has the highest immediate information gain (\TrapEigGreedy{} nats against
+\TrapEigPlan{} for probe 2), yet starting with probe 2 sets up a better second probe: exact
+dynamic programming gives \TrapPlanNats{} nats of expected information over the budget against
+\TrapGreedyNats{} for greedy design. The test suite asserts that the terminal reward ranks the
+planner above greedy design by more than 0.13 nats, exactly, so no myopic signal can enter the
+reward without failing a test.
+
+\paragraph{Dense reward.} On certified specs the posterior after every step is exact, and the
+potential $\Phi_t = S(p_{D_t};\theta^\ast)$ gives per-step rewards
+$r_t = (\Phi_t - \Phi_{t-1})/V - \kappa(x_t)$ with the submission paying
+$(S(q;\theta^\ast) - \Phi_n)/V$. Undiscounted, they sum exactly to $R$, so this is
+potential-based shaping and leaves the optimal policy unchanged \citep{ng1999}. With a discount
+$\gamma<1$ the same rewards pay more for information gained early, which is myopic again; the
+Gymnasium adapter refuses $\gamma<1$ for this channel and says why. On estimated specs $\Phi_t$
+would come from an approximate posterior, so the channel is not offered.

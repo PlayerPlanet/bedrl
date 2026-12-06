@@ -1,0 +1,36 @@
+\section{Introduction}
+\label{sec:intro}
+
+Post-training with reinforcement learning works best when the reward can be checked: a unit
+test passes, a proof verifies, an answer matches \citep{lambert2024,deepseek2025}. Scientific
+work and most real decisions do not end in a checkable answer. An agent chooses experiments,
+sees noisy results, and must then commit to a belief or an action whose quality depends on a
+truth nobody observes. Two shortcuts are common. One scores the agent against a single sampled
+outcome, as in BoxingGym \citep{gandhi2025}; the score is then noisy and rewards confident
+guesses that happen to land. The other asks a language model to judge \citep{zheng2023}; that
+scales poorly, and a judge's verdict proves nothing about which decision was wrong.
+
+When the grader knows the generative model, neither shortcut is needed. The expected score of
+any submission under the true data distribution can be computed exactly, and Bayesian decision
+theory says what the best achievable behaviour is \citep{lindley1956,chaloner1995}. This paper
+describes \textsf{bedrl}, a library built on that observation. A user writes a problem as a
+spec: what is unknown, what can be chosen per experiment, what is observed, what an experiment
+costs and what counts as success. \textsf{bedrl} turns it into an unlimited supply of
+randomised tasks with an exact reward, a Bayesian reference policy, baselines, attacks, and a
+command that refuses specs whose reward or design headroom is broken.
+
+\paragraph{Contributions.}
+\begin{itemize}\setlength\itemsep{1pt}
+\item A reward for experimental-design tasks that is exact under the hidden truth, proper,
+  zero for the prior, and on a common scale across tasks (\cref{sec:reward}). We show that the
+  usual per-task normalisation by the value of knowing the realised truth breaks propriety and
+  replace it with a constant per task.
+\item A declarative spec with a whitelisted expression interpreter, randomised instances and
+  two tiers: \emph{certified} specs with an exact posterior, where every attribution is exact,
+  and \emph{estimated} ones (\cref{sec:specs}).
+\item Per-decision attribution: the design/inference split, myopic regret per experiment and
+  per stopping decision, and an exact potential-based dense reward on certified specs, with the
+  argument for never training on the myopic signal (\cref{sec:attribution}).
+\item Gates that make the rules checkable, and a benchmark of \NEnvs{} environments
+  (\cref{sec:experiments}). The library, specs, golden files and benchmark are open source.
+\end{itemize}

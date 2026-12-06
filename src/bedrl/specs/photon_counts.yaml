@@ -1,0 +1,31 @@
+# A Poisson spec with a price per experiment: a faint source sits somewhere on a detector
+# strip; longer exposures see more photons but cost more.
+bedspec: 2
+name: photon_counts
+params:
+  position:   {prior: uniform, low: 0.5, high: 2.5}
+  brightness: {prior: loguniform, low: 2, high: 50}
+  background: {prior: uniform, low: 0.2, high: 1}
+derived:
+  signal: "brightness * exp(-((offset - position) ** 2) / 0.08)"
+design:
+  offset:   {low: 0, high: 3}
+  exposure: {low: 0.1, high: 2}
+observation:
+  family: poisson
+  rate: "(signal + background) * exposure"
+protocol:
+  budget: 8
+  price: "0.005 * exposure"
+target:
+  kind: predict
+  n_eval: 20
+text:
+  story: >-
+    A faint source sits somewhere on a detector strip. Each experiment points the detector at
+    {offset} (mm along the strip) for an {exposure} (s) and counts photons; part of the count is
+    background. Longer exposures cost more.
+  outcome: "The outcome is the photon count."
+randomize:
+  priors:
+    brightness.high: [20, 80]

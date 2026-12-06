@@ -1,0 +1,84 @@
+\section{Experiments}
+\label{sec:experiments}
+
+\paragraph{Setup.} We ran every bundled environment (two hand-written ones, the ten version-1
+specs of the hackathon, the reactor and probe specs, and a Poisson spec with prices) on seeds
+$0,\dots,\NSeedsMinusOne$, each seed a fresh randomised instance where the spec has a
+\texttt{randomize} block. Policies: the reference, greedy information-gain design, random
+designs with the exact or particle posterior, do-nothing, an overconfident variant of the
+reference (probabilities pushed toward 0 and 1, standard deviations divided by three), and an
+attack that reads $\theta^\ast$. In total \NEpisodes{} graded episodes ran on Modal CPU
+containers in \BenchMinutes{} minutes of wall-clock time. The sweep is deterministic; the
+script and the raw results are in the repository.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Mean unclipped reward over \NSeeds{} seeds (1 = the average value of knowing the
+truth). $\Delta$: reference minus random with a paired bootstrap 95\% interval. Over.:
+overconfident minus reference. $z$: Stouffer's combined posterior-predictive statistic of the
+peeking attack. Doing nothing scored exactly 0 in every episode.}
+\label{tab:bench}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrr r}
+\toprule
+Environment & Tier & Ref. & Greedy & Random & $\Delta$ [95\% CI] & Over. & $z$ \\
+\midrule
+\inputrows{generated/bench_rows}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The reward behaves as designed.} Doing nothing scored exactly zero in all
+\NEpisodesNothing{} of its episodes. The overconfident variant scored below the reference on
+\NOverconfLower{} of the \NOverconfApplicable{} environments where it changes the submission
+(\cref{tab:bench}; a Poisson rate has no separate spread to sharpen), and the propriety gate, which compares posterior-expected
+scores given each episode's data and needs no outcome sampling, found no case where sharpening
+helped. The peeking attack, which gains up to \PeekGainMax{} over the reference, is flagged with a
+combined $z$ of at least \PeekZMin{} on every environment.
+
+\paragraph{Design headroom.} The reference beats random experiments with an interval excluding
+zero on \NRefBeatsRandom{} of the \NEnvs{} environments (random is better on:
+\RandomBeatsRefList), and on \NHeadroomLow{} of them (\HeadroomLowList) the difference is
+below 0.05: random experiments already learn almost everything the budget
+allows, so these families cannot tell good experimenters from poor ones. The hackathon had
+suspected this from two seeds per family; the gate now states it, and the fixes (a smaller
+budget, a wider design range, more noise) are changes to the spec, not to the code.
+\Cref{fig:headroom} shows the spread.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{headroom}
+  \caption{Mean unclipped reward per environment and policy (1 = knowing the truth, on average; * = hand-written environment).}
+  \label{fig:headroom}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}
+  \centering
+  \includegraphics[width=\linewidth]{normaliser}
+  \caption{The same reference submissions under the per-task (improper) and the constant
+  (proper) normaliser, estimated environments.}
+  \label{fig:normaliser}
+\end{minipage}
+\end{figure}
+
+\paragraph{Myopia.} On \texttt{sequential\_probes} the planner scores \TrapRef{} on average,
+greedy design \TrapGreedy{} and random experiments \TrapRandom{}: the gap between planner and
+greedy is the value of planning that a myopic reward would have taught agents to give up. On
+the reactor the reference reaches \ReactorRef{} against \ReactorRandom{} for random designs,
+with exact attributions. On the other environments greedy design is the reference, except on
+the priced \texttt{photon\_counts}, where the reference also stops when the next experiment's
+target-aware information gain no longer covers its price. There greedy design, which ignores
+prices and runs the whole budget, scores slightly higher (\PhotonGreedy{} against
+\PhotonRef{}): stopping when the \emph{next} experiment is not worth its price is itself a
+myopic rule, and the gap is the same lesson as \texttt{sequential\_probes} in another form.
+
+\paragraph{Reproducing the hackathon.} The port reproduces the hackathon code's $\theta^\ast$,
+designs, outcomes, posterior predictives and scores to $10^{-12}$ on all twelve of its
+environments (golden files in the repository), and the reactor spec reproduces the chemistry
+lab's exact posteriors after every experiment.
+
+\paragraph{Cost.} A reference episode takes \RefSecsMedian{} seconds in the median on one CPU
+core (particle posteriors with 20{,}000 particles and nested Monte Carlo information gain for
+Gaussian outcomes dominate); certified specs take milliseconds.
